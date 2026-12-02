@@ -1,0 +1,155 @@
+#Gallary {
+    background-color: #A9B9A3;
+    padding: 100px 0px;
+
+    .part {
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .item {
+            width: 300px;
+            position: relative;
+            border-radius: 5px;
+            overflow: hidden;
+
+            .layout {
+                width: 0%;
+                height: 0%;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background-color: rgba(0, 0, 0, 0.5);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: #FFF;
+                overflow: hidden;
+                transition-duration: 0.5s;
+
+
+                i {
+                    font-size: 25px;
+                    cursor: pointer;
+                    transition-duration: 0.5s;
+                    transform: rotate(0deg);
+
+                    &:hover {
+                        color: #E9B8B2;
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+
+            &:hover {
+                .layout {
+                    width: 100%;
+                    height: 100%;
+                }
+
+            }
+
+        }
+    }
+}
+
+.popup {
+    display: none;
+    opacity: 0;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(52, 68, 59, 0.5);
+    transition-duration: 0.5s;
+
+    &.active {
+        display: flex;
+    }
+
+    &.show {
+        opacity: 1;
+    }
+
+    .box {
+        position: relative;
+        overflow: hidden;
+
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: black;
+            font-size: 20px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            transition-duration: 0.5s;
+
+        }
+
+        .next,
+        .prev {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #FFF;
+            background-color: black;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            transition-duration: 0.5s;
+
+            &:hover {
+                background-color: #E9B8B2;
+            }
+
+        }
+
+        .next {
+            right: 20px;
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        ul {
+            position: absolute;
+            left: 0%;
+            bottom: 0%;
+        }
+
+        li {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #FFF;
+            background-color: black;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+
+            &.active {
+                background-color: #E9B8B2;
+            }
+        }
+    }
+}
